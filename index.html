@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1228">
+  <meta name="description" content="Все игры в одном месте: Котопобег и Медвежата: Рай. Играть можно прямо в браузере — на компьютере и телефоне.">
+  <meta property="og:title" content="Мои игры">
+  <meta property="og:description" content="Котопобег и Медвежата: Рай — играть онлайн в браузере.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://korsunlena19-eng.github.io/">
+  <meta property="og:image" content="https://korsunlena19-eng.github.io/assets/kotopobeg.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Мои игры</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --cream: #FFF8EC;
+      --ink: #3F2A1B;
+      --muted: #6B5140;
+      --orange: #FF8A3D;
+      --orange-light: #FFB347;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: clamp(22px, 4vw, 48px) 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-family: "Nunito", "Arial Rounded MT Bold", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255, 154, 61, 0.26), transparent 35%),
+        radial-gradient(circle at 90% 8%, rgba(97, 184, 255, 0.24), transparent 38%),
+        radial-gradient(circle at 50% 110%, rgba(126, 214, 165, 0.2), transparent 45%),
+        linear-gradient(155deg, #182350 0%, #0c132c 55%, #070a16 100%);
+      background-attachment: fixed;
+    }
+    .wrap { width: min(1120px, 100%); }
+
+    .top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    .kicker {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFD08A;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 13px 0 10px;
+      font-size: clamp(46px, 8vw, 84px);
+      line-height: 0.94;
+      letter-spacing: 0.5px;
+      text-shadow: 0 5px 0 rgba(0, 0, 0, 0.22);
+    }
+    h1 span { color: var(--orange-light); }
+    .lead {
+      margin: 0;
+      max-width: 640px;
+      font-size: clamp(15px, 2vw, 19px);
+      font-weight: 700;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .gh-link {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease;
+    }
+    .gh-link:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 26px;
+      background: var(--cream);
+      color: var(--ink);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35), inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42), inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+    }
+    .cover {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #17203e;
+    }
+    .cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .cover:hover img { transform: scale(1.035); }
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 248, 236, 0.94);
+      color: #4A2E1E;
+      font-size: 12.5px;
+      font-weight: 900;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+    }
+    .badge.blue {
+      background: rgba(220, 242, 255, 0.95);
+      color: #184A73;
+    }
+    .body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 11px;
+      padding: 20px 22px 22px;
+    }
+    .body h2 {
+      margin: 0;
+      font-size: clamp(25px, 3vw, 31px);
+      line-height: 1;
+      letter-spacing: 0.2px;
+    }
+    .body p {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .tag {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #FFE9CD;
+      color: #8A4B14;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .tag:nth-child(2n) {
+      background: #E5F1FF;
+      color: #2C5D8A;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 2px solid #E7D5B8;
+      background: #fff;
+      color: #4A2E1E;
+      font-size: 17px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 4px 0 #DCC7A6;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #DCC7A6;
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #DCC7A6;
+    }
+    .btn-primary {
+      border-color: #E0762F;
+      background: linear-gradient(180deg, #FFB347, #FF8A3D);
+      color: #fff;
+      box-shadow: 0 5px 0 #C5631F;
+      text-shadow: 0 1px 0 rgba(120, 60, 20, 0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 7px 0 #C5631F; }
+    .btn-primary:active { box-shadow: 0 2px 0 #C5631F; }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 30px;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .foot a {
+      color: rgba(255, 255, 255, 0.84);
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 700px) {
+      body { align-items: flex-start; padding-top: 24px; }
+      .top { flex-direction: column; gap: 14px; margin-bottom: 20px; }
+      .gh-link { align-self: flex-start; }
+      .grid { grid-template-columns: 1fr; gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <div class="kicker">🎮 коллекция браузерных игр</div>
+        <h1>Мои <span>игры</span></h1>
+        <p class="lead">Здесь живут все мои игры. Каждая запускается прямо в браузере — на компьютере и телефоне, без установки.</p>
+      </div>
+      <a class="gh-link" href="https://github.com/korsunlena19-eng" target="_blank" rel="noopener">GitHub ↗</a>
+    </header>
+
+    <section class="grid" aria-label="Список игр">
+      <article class="card">
+        <a class="cover" href="https://korsunlena19-eng.github.io/kotopobeg/">
+          <img src="assets/kotopobeg.png" alt="Котопобег — кот в осеннем парке" decoding="async">
+          <span class="badge">2D-раннер</span>
+        </a>
+        <div class="body">
+          <h2>Котопобег</h2>
+          <p>Убеги от людей, собирай рыбок и спаси хозяина! 15 уровней, 14 скинов, подкаты под гирлянды, дерево, когти и лужи.</p>
+          <div class="tags">
+            <span class="tag">15 уровней</span>
+            <span class="tag">14 скинов</span>
+            <span class="tag">телефон</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://korsunlena19-eng.github.io/kotopobeg/">▶ Играть</a>
+            <a class="btn" href="https://github.com/korsunlena19-eng/kotopobeg" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="cover" href="https://korsunlena19-eng.github.io/medvezhata-rai/">
+          <img src="assets/medvezhata-rai.png" alt="Медвежата: Рай — медвежонок на парящем острове" decoding="async">
+          <span class="badge blue">3D-платформер</span>
+        </a>
+        <div class="body">
+          <h2>Медвежата: Рай</h2>
+          <p>Парящие острова, звёзды мёда, Радужные врата и бой с Теневым Королём. Спаси трёх медвежат!</p>
+          <div class="tags">
+            <span class="tag">3D</span>
+            <span class="tag">12 звёзд</span>
+            <span class="tag">телефон</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://korsunlena19-eng.github.io/medvezhata-rai/">▶ Играть</a>
+            <a class="btn" href="https://github.com/korsunlena19-eng/medvezhata-rai" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>Новые игры будут появляться на этой странице.</span>
+      <a href="https://github.com/korsunlena19-eng" target="_blank" rel="noopener">Все репозитории на GitHub ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
